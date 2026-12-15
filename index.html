@@ -30,22 +30,22 @@
 <div id="detailModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Job Details</h2><button class="close" onclick="closeDetail()">✕</button></div><div id="detailBody"></div></div></div>
 <div id="toast" class="notice hidden" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 5px 25px #0002"></div>
 <script>
-// Keep the Login/Register popup usable even if Firebase's module CDN is delayed.
+/* Popup controls are deliberately outside the Firebase module so they work even if Firebase fails to load. */
 window.openAuth = function(mode) {
   mode = mode || 'login';
-  const modal = document.getElementById('authModal');
+  var modal = document.getElementById('authModal');
   if (!modal) return;
   document.getElementById('authTitle').textContent = mode === 'login' ? 'Login' : 'Create Account';
   document.getElementById('authSubmit').textContent = mode === 'login' ? 'Login' : 'Register';
   document.getElementById('nameField').classList.toggle('hidden', mode === 'login');
   document.getElementById('authSwitch').innerHTML = mode === 'login'
-    ? `New user? <a href="#" onclick="openAuth('register');return false">Create account</a>`
-    : `Already registered? <a href="#" onclick="openAuth('login');return false">Login</a>`;
+    ? "New user? <a href=\\"#\\" onclick=\\"openAuth('register');return false\\">Create account</a>"
+    : "Already registered? <a href=\\"#\\" onclick=\\"openAuth('login');return false\\">Login</a>";
   document.getElementById('authMessage').classList.add('hidden');
   modal.classList.remove('hidden');
 };
 window.closeAuth = function() {
-  const modal = document.getElementById('authModal');
+  var modal = document.getElementById('authModal');
   if (modal) modal.classList.add('hidden');
 };
 </script>
@@ -62,7 +62,7 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidd
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 window.goHome=()=>{hidePanels();window.scrollTo({top:0,behavior:"smooth"})};window.scrollJobs=()=>$("jobsSection").scrollIntoView({behavior:"smooth"});
 window.hidePanels=()=>{$("accountPanel").classList.add("hidden");$("adminPanel").classList.add("hidden")};
-window.openAuth=mode=>{authMode=mode;$("authTitle").textContent=mode==="login"?"Login":"Create Account";$("authSubmit").textContent=mode==="login"?"Login":"Register";$("nameField").classList.toggle("hidden",mode==="login");$("authSwitch").innerHTML=mode==="login"?'New user? <a href="#" onclick="openAuth(\'register\');return false">Create account</a>':'Already registered? <a href="#" onclick="openAuth(\'login\');return false">Login</a>';$("authMessage").classList.add("hidden");$("authModal").classList.remove("hidden")};
+window.openAuth=mode=>{authMode=mode;$("authTitle").textContent=mode==="login"?"Login":"Create Account";$("authSubmit").textContent=mode==="login"?"Login":"Register";$("nameField").classList.toggle("hidden",mode==="login");$("authSwitch").innerHTML=mode==="login"?'New user? <a href="#" onclick="openAuth(\\'register\\');return false">Create account</a>':'Already registered? <a href="#" onclick="openAuth(\\'login\\');return false">Login</a>';$("authMessage").classList.add("hidden");$("authModal").classList.remove("hidden")};
 window.closeAuth=()=>$("authModal").classList.add("hidden");
 window.logout=async()=>{await signOut(auth);hidePanels();toast("Logout ho gaya")};
 window.openAccount=async()=>{hidePanels();$("accountPanel").classList.remove("hidden");$("userInfo").textContent=(currentUser.displayName||"User")+" • "+currentUser.email;await showMyApps();$("accountPanel").scrollIntoView({behavior:"smooth"})};
@@ -74,5 +74,4 @@ window.searchJobs=()=>{activeCategory="";renderJobs($("searchInput").value.trim(
 window.loadJobs=async()=>{try{const snap=await getDocs(query(collection(db,"jobs"),where("active","==",true)));jobs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderJobs()}catch(e){$("jobList").innerHTML='<div class="empty">Jobs load nahi ho pa rahi. Firestore Rules check karein.</div>';console.error(e)}};
 function renderJobs(search=""){let list=jobs.filter(j=>(!activeCategory||j.category===activeCategory)&&(!search||[j.title,j.company,j.location,j.category].join(" ").toLowerCase().includes(search)));$("jobCount").textContent=list.length+" jobs available";$("jobList").innerHTML=list.length?list.map(j=>`<article class="job"><span><span class="tag">${safe(j.category||"Other")}</span><span class="tag">${safe(j.employmentType||"Full Time")}</span></span><h3>${safe(j.title)}</h3><div class="company">${safe(j.company)}</div><div class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}</div><div class="salary">${safe(j.salary||"Salary as per company")}</div><div class="jobActions"><button class="outline" onclick="viewJob('${j.id}')">Details</button><button class="btn primary" onclick="applyJob('${j.id}')">Apply Now</button></div></article>`).join(""):'<div class="empty">Is filter mein abhi jobs nahi mili.</div>'}
 window.viewJob=id=>{let j=jobs.find(x=>x.id===id);if(!j)return;$("detailTitle").textContent=j.title;$("detailBody").innerHTML=`<p><b>${safe(j.company)}</b></p><p class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}<br>💼 ${safe(j.employmentType||"Full Time")}</p><p class="salary">${safe(j.salary||"Salary as per company")}</p><p>${safe(j.description||"")}</p><button class="btn primary" style="width:100%" onclick="applyJob('${j.id}')">Apply for this Job</button>`;$("detailModal").classList.remove("hidden")};
-window.closeDetail=()=>$("detailModal").classList.add("hidden");
-window.applyJob=async id
+window.closeDetail=()=>$("detailModal").clas
