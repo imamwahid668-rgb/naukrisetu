@@ -29,6 +29,26 @@
 <div id="authModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="authTitle">Login</h2><button class="close" onclick="closeAuth()">✕</button></div><p class="sub">NaukriSetu account</p><form id="authForm"><div class="field" id="nameField"><label>Your Name</label><input id="authName" autocomplete="name"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><button class="btn primary" style="width:100%;margin-top:15px" id="authSubmit">Login</button></form><p class="small" id="authSwitch">New user? <a href="#" onclick="openAuth('register');return false">Create account</a></p><div id="authMessage" class="notice hidden"></div></div></div>
 <div id="detailModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Job Details</h2><button class="close" onclick="closeDetail()">✕</button></div><div id="detailBody"></div></div></div>
 <div id="toast" class="notice hidden" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 5px 25px #0002"></div>
+<script>
+// Keep the Login/Register popup usable even if Firebase's module CDN is delayed.
+window.openAuth = function(mode) {
+  mode = mode || 'login';
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  document.getElementById('authTitle').textContent = mode === 'login' ? 'Login' : 'Create Account';
+  document.getElementById('authSubmit').textContent = mode === 'login' ? 'Login' : 'Register';
+  document.getElementById('nameField').classList.toggle('hidden', mode === 'login');
+  document.getElementById('authSwitch').innerHTML = mode === 'login'
+    ? `New user? <a href="#" onclick="openAuth('register');return false">Create account</a>`
+    : `Already registered? <a href="#" onclick="openAuth('login');return false">Login</a>`;
+  document.getElementById('authMessage').classList.add('hidden');
+  modal.classList.remove('hidden');
+};
+window.closeAuth = function() {
+  const modal = document.getElementById('authModal');
+  if (modal) modal.classList.add('hidden');
+};
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -55,5 +75,4 @@ window.loadJobs=async()=>{try{const snap=await getDocs(query(collection(db,"jobs
 function renderJobs(search=""){let list=jobs.filter(j=>(!activeCategory||j.category===activeCategory)&&(!search||[j.title,j.company,j.location,j.category].join(" ").toLowerCase().includes(search)));$("jobCount").textContent=list.length+" jobs available";$("jobList").innerHTML=list.length?list.map(j=>`<article class="job"><span><span class="tag">${safe(j.category||"Other")}</span><span class="tag">${safe(j.employmentType||"Full Time")}</span></span><h3>${safe(j.title)}</h3><div class="company">${safe(j.company)}</div><div class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}</div><div class="salary">${safe(j.salary||"Salary as per company")}</div><div class="jobActions"><button class="outline" onclick="viewJob('${j.id}')">Details</button><button class="btn primary" onclick="applyJob('${j.id}')">Apply Now</button></div></article>`).join(""):'<div class="empty">Is filter mein abhi jobs nahi mili.</div>'}
 window.viewJob=id=>{let j=jobs.find(x=>x.id===id);if(!j)return;$("detailTitle").textContent=j.title;$("detailBody").innerHTML=`<p><b>${safe(j.company)}</b></p><p class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}<br>💼 ${safe(j.employmentType||"Full Time")}</p><p class="salary">${safe(j.salary||"Salary as per company")}</p><p>${safe(j.description||"")}</p><button class="btn primary" style="width:100%" onclick="applyJob('${j.id}')">Apply for this Job</button>`;$("detailModal").classList.remove("hidden")};
 window.closeDetail=()=>$("detailModal").classList.add("hidden");
-window.applyJob=async id=>{if(!currentUser){closeDetail();openAuth("login");toast("Apply karne ke liye pehle login karein");return}let j=jobs.find(x=>x.id===id);if(!j)return;try{const existing=await getDocs(query(collection(db,"applications"),where("applicantUid","==",currentUser.uid),where("jobId","==",id)));if(!existing.empty){toast("Aap is job ke liye pehle apply kar chuke hain");return}await addDoc(collection(db,"applications"),{jobId:id,jobTitle:j.title,company:j.company,location:j.location||"",applicantUid:currentUser.uid,applicantName:currentUser.displayName||"",applicantEmail:currentUser.email,createdAt:serverTimestamp(),status:"Submitted"});closeDetail();toast("Application submit ho gayi!");}catch(e){console.error(e);toast("Apply nahi hua: "+e.message)}};
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();$("authSubmit").disabled=true;try{let email=$("authEmail").value.trim(),password=$("authPassword").value;if(authMode==="register"){let name=$("authName").value.trim();if(!name)throw new Erro
+window.applyJob=async id
