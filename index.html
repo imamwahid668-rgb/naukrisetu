@@ -1,467 +1,59 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08051e">
-<title>NaukriSetu - Find Your Dream Job in India</title>
-<meta name="description" content="Explore government jobs, private jobs, fresher jobs and career opportunities across India.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10112b">
+<title>NaukriSetu - Find Your Dream Job</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#08051e;color:#fff}
-a{text-decoration:none;color:inherit}
-button{cursor:pointer;font-family:inherit}
-:root{--purple:#7100ed;--green:#35f344;--yellow:#ffdc28}
-header{
-background:#08051c;padding:12px 3%;display:flex;
-align-items:center;justify-content:space-between;gap:15px;
-border-bottom:1px solid #44218c;position:sticky;top:0;z-index:10
-}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{width:52px;height:52px;border:4px solid #a43cff;border-radius:50%;
-display:grid;place-items:center;font-size:27px;box-shadow:0 0 15px #9a32ff}
-.brand-name{font-size:27px;font-weight:900}
-.brand-name span{color:var(--yellow)}
-.brand small{display:block;font-size:12px;margin-top:3px}
-nav{display:flex;align-items:center;gap:23px;font-size:14px;font-weight:bold}
-nav a:hover{color:var(--green)}
-.navbtn{padding:12px 18px;border:1px solid #8b2bff;border-radius:30px}
-.nav-register{background:var(--green);color:#07130a;border:0}
-.hero{
-background:
-radial-gradient(ellipse at 68% 30%,#8513f4 0,transparent 40%),
-radial-gradient(ellipse at 100% 90%,#5011b0 0,transparent 38%),
-linear-gradient(110deg,#08051d,#170746);
-padding:38px 3% 25px;overflow:hidden
-}
-.hero-inner{max-width:1450px;margin:auto;position:relative}
-.hero-copy{position:relative;z-index:2;max-width:650px}
-.hero h1{font-size:clamp(37px,5vw,60px);line-height:1.06;font-weight:900}
-.yellow{color:var(--yellow)}
-.green{color:#66ff4e}
-.underline{width:160px;height:13px;border-top:5px solid #ffdc28;border-radius:50%;
-transform:rotate(-5deg);margin:12px 0 15px 250px}
-.hero-sub{font-size:21px;font-weight:bold;line-height:1.6}
-.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:17px;font-weight:bold}
-.checks span{font-size:15px}
-.checks b{background:#39ed52;color:#fff;border-radius:5px;padding:2px 5px}
-.hero-art{
-position:absolute;right:2%;top:-5px;width:46%;height:270px;
-display:flex;align-items:center;justify-content:center
-}
-.stairs{position:absolute;bottom:0;left:3%;width:48%;height:190px;
-background:linear-gradient(135deg,#a700ff,#4b08bb);
-clip-path:polygon(0 100%,0 88%,20% 88%,20% 68%,40% 68%,40% 48%,60% 48%,60% 28%,80% 28%,80% 0,100% 0,100% 100%);
-opacity:.9}
-.success{position:absolute;top:20px;left:38%;background:#ffdc28;color:#1c073c;
-padding:9px 22px;font-weight:900;box-shadow:0 0 25px #ff30ef}
-.person{position:absolute;right:10%;bottom:0;font-size:145px;filter:drop-shadow(0 0 20px #a500ff)}
-.dream{position:absolute;right:0;top:35px;background:#ffdf25;color:#120b27;
-padding:18px;border-radius:50%;font-size:18px;font-weight:900;transform:rotate(9deg)}
-.searchbox{
-position:relative;z-index:3;background:white;color:#17142b;
-padding:10px;border-radius:50px;display:grid;
-grid-template-columns:2fr 1fr 1.1fr auto;gap:7px;
-box-shadow:0 0 28px #8b19ff80;margin-top:27px
-}
-.searchbox input,.searchbox select{
-border:0;outline:none;padding:14px 12px;width:100%;
-font-size:14px;background:white;color:#252238;min-width:0
-}
-.searchbox input{border-radius:30px}
-.searchbox button{
-border:0;background:linear-gradient(90deg,#36ef42,#d2ff36);
-padding:14px 23px;border-radius:35px;font-weight:900;font-size:15px
-}
-.section{max-width:1500px;margin:24px auto;padding:0 20px}
-.heading{display:flex;align-items:center;justify-content:space-between;
-gap:12px;margin-bottom:16px}
-.heading h2{font-size:24px}
-.heading a{color:#ffeb37;text-decoration:underline;font-weight:bold;font-size:13px}
-.category-wrap{background:#0b0823;padding:15px;border:1px solid #392078;border-radius:18px}
-.category-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
-.category{
-min-height:115px;border-radius:16px;display:flex;flex-direction:column;
-align-items:center;justify-content:center;gap:9px;text-align:center;
-padding:12px 5px;transition:.2s;border:1px solid #ffffff20;cursor:pointer
-}
-.category:hover{transform:translateY(-5px);filter:brightness(1.18)}
-.category .emoji{font-size:35px}
-.category h3{font-size:15px;line-height:1.3}
-.c1{background:linear-gradient(140deg,#ff174f,#ed008d)}
-.c2{background:linear-gradient(140deg,#087dff,#123ce7)}
-.c3{background:linear-gradient(140deg,#00d84b,#008c43)}
-.c4{background:linear-gradient(140deg,#ffbc00,#ff5700)}
-.c5{background:linear-gradient(140deg,#ce00ff,#7900d5)}
-.c6{background:linear-gradient(140deg,#00cdb7,#007f94)}
-.c7{background:linear-gradient(140deg,#ff3684,#d90066)}
-.jobs-wrap{background:linear-gradient(140deg,#1b0b4b,#100b35);
-border:1px solid #42218a;border-radius:20px;padding:16px}
-.jobs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.job{
-background:#fff;color:#18152b;border-radius:13px;padding:15px;
-position:relative;min-height:220px;display:flex;flex-direction:column;
-box-shadow:0 5px 18px #0005
-}
-.job-top{display:flex;align-items:center;gap:10px;margin:12px 0}
-.job-icon{width:53px;height:53px;display:grid;place-items:center;
-font-size:33px;font-weight:900;border-radius:10px;color:#222}
-.job-label{position:absolute;right:10px;top:9px;border-radius:20px;
-padding:5px 10px;font-size:11px;color:white;font-weight:bold}
-.gov{background:#13b64a}
-.private{background:#168bf5}
-.job h3{font-size:16px;line-height:1.3}
-.company{font-size:11px;color:#69677a;margin-top:5px}
-.job-info{font-size:12px;line-height:1.8;color:#444157}
-.salary{font-weight:bold;color:#168448;font-size:12px;margin-top:7px}
-.deadline{font-size:11px;color:#555;margin-top:5px}
-.demo{font-size:9px;color:#865700;background:#fff0c7;
-padding:4px 6px;border-radius:4px;margin-top:7px;display:inline-block}
-.job-bottom{margin-top:auto;padding-top:10px}
-.view{
-display:block;width:100%;border:0;border-radius:25px;
-padding:10px;background:linear-gradient(90deg,#00b93b,#46ed35);
-color:white;font-weight:bold;font-size:13px
-}
-.view:hover{filter:brightness(.9)}
-.companies{
-background:white;color:#15132b;border-radius:17px;
-padding:20px;margin-top:17px
-}
-.company-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center}
-.company-name{font-size:clamp(15px,2vw,23px);font-weight:900;padding:13px 5px}
-.company-name:nth-child(2){color:#111}
-.company-name:nth-child(4){color:#174b96}
-.company-name:nth-child(5){color:#2875b9}
-.benefits{display:grid;grid-template-columns:repeat(5,1fr);margin:25px 0;
-background:#0c0828;padding:15px 0;border-top:1px solid #4c2794;border-bottom:1px solid #4c2794}
-.benefit{text-align:center;border-right:1px solid #65419a;padding:10px}
-.benefit:last-child{border:0}
-.benefit .emoji{font-size:35px}
-.benefit h3{font-size:14px;margin-top:8px}
-footer{background:#08051d;border-top:1px solid #5422a2;padding:26px 4%;text-align:center}
-.footer-main{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;font-size:13px}
-.social{font-size:23px}
-footer p{color:#bcb3d5;font-size:12px;margin-top:15px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;
-align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#fff;color:#211b39;max-width:520px;width:100%;
-border-radius:17px;padding:25px;max-height:85vh;overflow:auto}
-.modal-box h2{color:#5c13bb;margin-bottom:15px}
-.modal-box p{line-height:1.8;font-size:14px;margin:7px 0}
-.close{float:right;padding:8px 12px;border:0;border-radius:7px}
-@media(max-width:1000px){
-.category-grid{grid-template-columns:repeat(4,1fr)}
-.jobs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero-art{opacity:.65;right:0}
-}
-@media(max-width:600px){
-header{justify-content:center;text-align:center}
-.brand{justify-content:center}
-nav{width:100%;justify-content:center;gap:12px;font-size:11px}
-.navbtn{padding:8px 12px}
-.hero{padding:34px 15px 25px}
-.hero-art{opacity:.23;width:100%;right:-20px}
-.hero h1{font-size:37px}
-.hero-sub{font-size:15px}
-.checks{gap:12px}
-.checks span{font-size:12px}
-.searchbox{grid-template-columns:1fr;border-radius:17px;margin-top:22px}
-.searchbox input,.searchbox select{border-bottom:1px solid #eee}
-.searchbox button{border-radius:12px}
-.section{padding:0 11px;margin:20px auto}
-.heading h2{font-size:19px}
-.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.category:last-child{grid-column:span 2}
-.jobs-grid{grid-template-columns:1fr}
-.job{min-height:205px}
-.company-grid{grid-template-columns:repeat(2,1fr)}
-.benefits{grid-template-columns:repeat(2,1fr)}
-.benefit{border:0}
-.footer-main{justify-content:center}
-.footer-links{margin-top:18px}
-}
+:root{--navy:#10112b;--purple:#28205b;--yellow:#ffd84d;--green:#b8f34a;--ink:#17182b;--muted:#6d7083;--line:#e9eaf1;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--navy);color:#fff;padding:17px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:25px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--yellow)}.navlinks{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.navlinks button{background:transparent;color:#fff;padding:10px 12px;border-radius:10px}.navlinks button:hover{background:#ffffff18}.btn{padding:12px 17px;border-radius:12px;font-weight:700}.primary{background:var(--yellow);color:#19192b}.light{background:#fff;color:var(--navy)}.green{background:var(--green);color:#17200c}.outline{background:transparent;border:1px solid #d7d9e4;color:var(--ink)}.hero{background:linear-gradient(115deg,#11122e,#29205d);color:#fff;padding:55px 0 48px;overflow:hidden}.heroGrid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:30px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:13px 0}.hero h1 span{color:var(--yellow)}.hero p{color:#d8d8e8;line-height:1.65;max-width:580px}.heroArt{min-height:220px;display:grid;place-items:center}.stairs{width:250px;height:190px;position:relative;border-bottom:8px solid var(--green);border-left:8px solid var(--green);border-radius:0 0 0 12px;transform:skewY(-8deg)}.stairs:before{content:"";position:absolute;left:22px;bottom:0;width:45px;height:42px;background:#6e62bd;box-shadow:48px -30px #8577dc,96px -60px #ffd84d,144px -90px #b8f34a}.person{position:absolute;right:20px;top:0;width:22px;height:22px;border-radius:50%;background:#ffd1a8;box-shadow:0 28px 0 -5px #ffd1a8}.searchbar{background:#fff;padding:9px;border-radius:18px;display:flex;gap:8px;margin-top:25px;max-width:740px;box-shadow:0 12px 35px #0002}.searchbar input{border:0;outline:0;padding:13px;min-width:0;flex:1;color:#222}.section{padding:42px 0}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.section h2{margin:0;font-size:27px}.sub{color:var(--muted);margin:7px 0 0}.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;font-weight:700;box-shadow:0 5px 18px #17204408}.cat b{display:block;font-size:25px;margin-bottom:10px}.cat:hover{transform:translateY(-3px);border-color:#c7c5e7}.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.job{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 7px 22px #17204408;display:flex;flex-direction:column;gap:10px}.job h3{font-size:17px;margin:0}.company{color:#565a70;font-weight:700}.meta{font-size:13px;color:var(--muted);line-height:1.6}.salary{font-weight:800;color:#3b5d13}.tag{display:inline-block;background:#f0f1f8;color:#4d4f68;border-radius:30px;padding:5px 9px;font-size:11px;margin-right:4px}.jobActions{display:flex;gap:8px;margin-top:auto}.jobActions button{flex:1;padding:10px 8px;border-radius:10px;font-size:13px}.trusted{background:#fff;padding:28px 0}.logos{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;color:#777b90;font-weight:900;font-size:19px}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.benefit{background:#fff;border-radius:15px;padding:20px;border:1px solid var(--line)}.benefit b{display:block;margin:8px 0}.footer{background:var(--navy);color:#fff;padding:32px 0}.footer p{color:#c4c5d5}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:22px auto;max-width:900px}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#55596e}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dfe1eb;border-radius:10px;background:#fff;outline-color:#7770ce}.field textarea{min-height:95px;resize:vertical}.tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.tabs button{padding:10px 14px;border-radius:10px;background:#f0f1f7}.tabs button.active{background:var(--navy);color:#fff}.notice{padding:12px 14px;background:#f1f4ff;border-radius:10px;color:#454969;font-size:13px;margin:12px 0}.status{font-size:12px;font-weight:700}.application{border:1px solid var(--line);padding:13px;border-radius:12px;margin:10px 0}.modalback{position:fixed;inset:0;background:#08091bbd;display:grid;place-items:center;padding:15px;z-index:10}.modal{background:#fff;border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{background:#eee;border-radius:50%;width:34px;height:34px}.empty{text-align:center;padding:30px;color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.categories{grid-template-columns:repeat(4,1fr)}.jobs{grid-template-columns:repeat(2,1fr)}.heroGrid{grid-template-columns:1fr .5fr}.heroArt{transform:scale(.8)}}
+@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%}.navlinks button{padding:8px}.hero{padding:38px 0}.heroGrid{grid-template-columns:1fr}.heroArt{display:none}.searchbar{flex-direction:column}.searchbar button{width:100%}.categories{grid-template-columns:repeat(2,1fr)}.jobs{grid-template-columns:1fr}.benefits{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section{padding:30px 0}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="brand">
-<div class="brand-icon">👤</div>
-<div>
-<div class="brand-name">Naukri<span>Setu</span></div>
-<small>Har Naukri Ka Sahi Raasta</small>
-</div>
-</div>
-<nav>
-<a href="#home">🏠 Home</a>
-<a href="#categories">Jobs ⌄</a>
-<a href="#about">About Us</a>
-<a href="#services">Services ⌄</a>
-<a href="#contact">Contact Us</a>
-<a class="navbtn" href="#latest">Login</a>
-<a class="navbtn nav-register" href="#latest">♟ Register</a>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<div class="hero-inner">
-<div class="hero-copy">
-<h1>Find Your Dream Job<br><span class="yellow">in India</span></h1>
-<div class="underline"></div>
-<div class="hero-sub">
-Government Jobs | <span class="green">Private Jobs</span> |
-<span class="green">Fresher Jobs</span>
-</div>
-<div class="checks">
-<span><b>✓</b> 10th Pass</span>
-<span><b>✓</b> 12th Pass</span>
-<span><b>✓</b> Graduate</span>
-<span><b>✓</b> Experienced</span>
-</div>
-</div>
-
-<div class="hero-art">
-<div class="stairs"></div>
-<div class="success">SUCCESS</div>
-<div class="person">🧑🏻‍💼</div>
-<div class="dream">Dream Big...<br>Apply Now!</div>
-</div>
-
-<div class="searchbox">
-<input id="keyword" placeholder="🔍 Search Job Title, Company or Location...">
-<select id="location">
-<option value="">📍 All Locations</option>
-<option>Delhi</option><option>Mumbai</option><option>Pune</option>
-<option>Surat</option><option>Ahmedabad</option>
-<option>Bengaluru</option><option>Patna</option>
-</select>
-<select id="qualification">
-<option value="">🎓 All Qualifications</option>
-<option>10th Pass</option><option>12th Pass</option>
-<option>Graduate</option><option>Fresher</option>
-</select>
-<button onclick="searchJobs()">🚀 Search Jobs</button>
-</div>
-</div>
-</section>
-
+<header class="top"><div class="wrap nav"><div class="brand">NAUKRI<span>SETU</span></div><nav class="navlinks"><button onclick="goHome()">Home</button><button onclick="scrollJobs()">Latest Jobs</button><button onclick="openAuth('login')">Login</button><button class="btn primary" onclick="openAuth('register')">Register</button><button id="accountBtn" class="hidden" onclick="openAccount()">My Account</button><button id="adminBtn" class="hidden" onclick="showAdmin()">Admin</button><button id="logoutBtn" class="hidden" onclick="logout()">Logout</button></nav></div></header>
+<section class="hero" id="home"><div class="wrap heroGrid"><div><div class="eyebrow">YOUR CAREER, OUR PRIORITY</div><h1>Find Your <span>Dream Job</span><br>With NaukriSetu</h1><p>Apni skills aur qualification ke hisaab se sahi naukri dhoondhiye. Government aur private jobs ek hi jagah.</p><div class="searchbar"><input id="searchInput" placeholder="Job title, company ya location search karein"><button class="btn primary" onclick="searchJobs()">Search Jobs</button></div></div><div class="heroArt"><div class="stairs"><div class="person"></div></div></div></div></section>
 <main>
-
-<section class="section" id="categories">
-<div class="category-wrap">
-<div class="heading">
-<h2>👥 Explore Categories</h2>
-<a href="#latest" onclick="resetJobs()">View All Categories →</a>
-</div>
-<div class="category-grid">
-<div class="category c1" onclick="filterCategory('Government')">
-<div class="emoji">🏛️</div><h3>Government<br>Jobs</h3>
-</div>
-<div class="category c2" onclick="filterCategory('Private')">
-<div class="emoji">🏢</div><h3>Private Jobs</h3>
-</div>
-<div class="category c3" onclick="filterCategory('Fresher')">
-<div class="emoji">🎓</div><h3>Fresher Jobs</h3>
-</div>
-<div class="category c4" onclick="filterCategory('Warehouse')">
-<div class="emoji">📦</div><h3>Warehouse<br>Jobs</h3>
-</div>
-<div class="category c5" onclick="filterCategory('Telecaller')">
-<div class="emoji">🎧</div><h3>Telecaller<br>Jobs</h3>
-</div>
-<div class="category c6" onclick="filterCategory('Hotel')">
-<div class="emoji">🍽️</div><h3>Hotel &<br>Restaurant</h3>
-</div>
-<div class="category c7" onclick="filterCategory('Other')">
-<div class="emoji">•••</div><h3>Other Jobs</h3>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section" id="latest">
-<div class="jobs-wrap">
-<div class="heading">
-<h2>🔥 Latest Jobs</h2>
-<a href="#latest" onclick="resetJobs()">View All Jobs →</a>
-</div>
-<div class="jobs-grid" id="jobList"></div>
-</div>
-
-<div class="companies">
-<div class="heading">
-<h2>⭐ Our Trusted Companies</h2>
-<span style="font-size:11px">Top Companies Hiring in India</span>
-</div>
-<div class="company-grid">
-<div class="company-name">🔵 TATA</div>
-<div class="company-name">amazon</div>
-<div class="company-name">Reliance</div>
-<div class="company-name">HDFC BANK</div>
-<div class="company-name">Infosys</div>
-<div class="company-name">WIPRO</div>
-</div>
-</div>
-</section>
-
-<section class="section" id="services">
-<div class="benefits">
-<div class="benefit"><div class="emoji">🚀</div><h3>100% Free<br>Job Alerts</h3></div>
-<div class="benefit"><div class="emoji">🛡️</div><h3>Verified Jobs<br>& Safe Platform</h3></div>
-<div class="benefit"><div class="emoji">⚡</div><h3>Instant<br>Apply</h3></div>
-<div class="benefit"><div class="emoji">📱</div><h3>Mobile Friendly<br>Website</h3></div>
-<div class="benefit"><div class="emoji">🎧</div><h3>24x7 Support</h3></div>
-</div>
-</section>
-
-<section class="section" id="about">
-<div class="jobs-wrap">
-<h2>About NaukriSetu</h2>
-<p style="color:#d6c9f4;line-height:1.8;margin-top:12px">
-NaukriSetu is a job information portal designed to help job seekers explore Government and Private job opportunities across India. Find opportunities according to your qualification, location and career goals.
-</p>
-</div>
-</section>
-
-<section class="section" id="contact">
-<div class="jobs-wrap">
-<h2>Contact Us</h2>
-<p style="color:#d6c9f4;margin-top:12px">For enquiries and corrections, contact:</p>
-<p style="margin-top:8px">Email: YOUR-EMAIL@example.com</p>
-</div>
-</section>
-
+<section class="section wrap"><div class="sectionHead"><div><h2>Explore Job Categories</h2><p class="sub">Apni pasand ki category chunein</p></div></div><div class="categories">
+<button class="cat" onclick="filterCategory('IT & Software')"><b>💻</b>IT & Software</button><button class="cat" onclick="filterCategory('Sales & Marketing')"><b>📈</b>Sales & Marketing</button><button class="cat" onclick="filterCategory('Delivery')"><b>🛵</b>Delivery</button><button class="cat" onclick="filterCategory('Warehouse')"><b>📦</b>Warehouse</button><button class="cat" onclick="filterCategory('Teaching')"><b>📚</b>Teaching</button><button class="cat" onclick="filterCategory('Government')"><b>🏛️</b>Government</button><button class="cat" onclick="filterCategory('Other')"><b>✨</b>Other Jobs</button>
+</div></section>
+<section class="section wrap" id="jobsSection"><div class="sectionHead"><div><h2>Latest Jobs</h2><p class="sub" id="jobCount">Available opportunities</p></div><button class="btn outline" onclick="loadJobs()">Refresh</button></div><div id="jobList" class="jobs"><div class="empty">Jobs load ho rahi hain...</div></div></section>
+<section class="trusted"><div class="wrap"><div class="sectionHead"><div><h2>Opportunities Across India</h2><p class="sub">Verified information publish karne ka prayas</p></div></div><div class="logos"><span>Private Jobs</span><span>Government Jobs</span><span>Freshers</span><span>Experienced</span><span>Work From Home</span></div></div></section>
+<section class="section wrap"><div class="sectionHead"><div><h2>Why NaukriSetu?</h2><p class="sub">Job search ko simple banane ke liye</p></div></div><div class="benefits"><div class="benefit">🔎<b>Easy Job Search</b><span class="meta">Location aur category ke hisaab se jobs khojein.</span></div><div class="benefit">📝<b>Simple Apply</b><span class="meta">Login karke jobs ke liye apply karein.</span></div><div class="benefit">📋<b>Track Applications</b><span class="meta">Apne account mein application status dekhein.</span></div></div></section>
+<section id="accountPanel" class="panel hidden"><div class="sectionHead"><div><h2>My Account</h2><p class="sub" id="userInfo"></p></div><button class="btn outline" onclick="hidePanels()">Close</button></div><div class="tabs"><button class="active" onclick="showMyApps()">My Applications</button></div><div id="myApps"></div></section>
+<section id="adminPanel" class="panel hidden"><div class="sectionHead"><div><h2>Admin Dashboard</h2><p class="sub">Jobs aur applications manage karein</p></div><button class="btn outline" onclick="hidePanels()">Close</button></div><div class="tabs"><button id="tabJobs" class="active" onclick="adminTab('jobs')">Manage Jobs</button><button id="tabApps" onclick="adminTab('apps')">Applications</button></div><div id="adminJobs"><h3>Post New Job</h3><form id="jobForm" class="formgrid"><div class="field"><label>Job Title *</label><input id="jTitle" required></div><div class="field"><label>Company *</label><input id="jCompany" required></div><div class="field"><label>Location *</label><input id="jLocation" required placeholder="Surat, Gujarat"></div><div class="field"><label>Category</label><select id="jCategory"><option>Other</option><option>IT & Software</option><option>Sales & Marketing</option><option>Delivery</option><option>Warehouse</option><option>Teaching</option><option>Government</option></select></div><div class="field"><label>Salary</label><input id="jSalary" placeholder="₹12,000 - ₹18,000/month"></div><div class="field"><label>Qualification</label><input id="jQualification" placeholder="10th / 12th / Graduate"></div><div class="field"><label>Employment Type</label><select id="jType"><option>Full Time</option><option>Part Time</option><option>Contract</option><option>Work From Home</option></select></div><div class="field"><label>Apply Link (optional)</label><input id="jLink" type="url" placeholder="https://..."></div><div class="field full"><label>Job Description *</label><textarea id="jDescription" required></textarea></div><div class="field full"><button class="btn primary" type="submit">Publish Job</button></div></form><hr style="border:0;border-top:1px solid #eee;margin:22px 0"><h3>Posted Jobs</h3><div id="adminJobList"></div></div><div id="adminApps" class="hidden"><h3>All Applications</h3><div id="allApps"></div></div></section>
 </main>
-
-<footer>
-<div class="footer-main">
-<div class="brand">
-<div class="brand-icon">👤</div>
-<div>
-<div class="brand-name">Naukri<span>Setu</span></div>
-<small>Har Naukri Ka Sahi Raasta</small>
-</div>
-</div>
-<div class="footer-links">
-<a href="#home">Home</a>
-<a href="#about">About Us</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms & Conditions</a>
-<a href="#contact">Contact Us</a>
-</div>
-<div class="social">🔴 ▶ &nbsp; 🔵 ✈ &nbsp; 🟢 ☎</div>
-</div>
-<p>© 2026 NaukriSetu. All Rights Reserved. | Build Your Career, Build a Better Future.</p>
-<p style="font-size:10px">Demo vacancies are illustrative only. Verify every vacancy through the official employer or recruitment website.</p>
-</footer>
-
-<div class="modal" id="jobModal" onclick="if(event.target===this)closeModal()">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">✕ Close</button>
-<div id="modalContent"></div>
-</div>
-</div>
-
-<script>
-const jobs=[
-{id:1,title:"SSC CHSL 2026",company:"Staff Selection Commission",location:"All India",qualification:"12th Pass",salary:"Check official notification",type:"Government",category:"Government",icon:"🏛️",description:"Demo entry only. Check the official Staff Selection Commission website for actual vacancies, eligibility and application dates."},
-{id:2,title:"Picker Packer",company:"Sample Warehouse Company",location:"Mumbai",qualification:"10th Pass",salary:"As per employer",type:"Private",category:"Warehouse",icon:"📦",description:"Sample warehouse job entry. This employer and vacancy have not been verified."},
-{id:3,title:"Office Assistant",company:"Sample Private Company",location:"Pune",qualification:"Graduate",salary:"As per employer",type:"Private",category:"Private",icon:"🏢",description:"Sample office assistant entry. Verify the company and vacancy before applying."},
-{id:4,title:"Railway Group D",company:"Indian Railways",location:"All India",qualification:"10th Pass",salary:"Check official notification",type:"Government",category:"Government",icon:"🚆",description:"Demo entry only. Check the official Railway Recruitment Board website for actual vacancies."},
-{id:5,title:"Telecaller",company:"Sample BPO Company",location:"Surat",qualification:"12th Pass",salary:"As per employer",type:"Private",category:"Telecaller",icon:"🎧",description:"Sample telecalling job. Actual employer and opening have not been verified."},
-{id:6,title:"Hotel Service Staff",company:"Sample Hospitality Company",location:"Ahmedabad",qualification:"10th Pass",salary:"As per employer",type:"Private",category:"Hotel",icon:"🍽️",description:"Sample hotel job entry. Verify the employer and vacancy."},
-{id:7,title:"Graduate Trainee",company:"Sample Company",location:"Bengaluru",qualification:"Graduate",salary:"As per employer",type:"Private",category:"Fresher",icon:"🎓",description:"Sample fresher job entry. Actual vacancy is not verified."},
-{id:8,title:"Delivery Associate",company:"Sample Logistics Company",location:"Delhi",qualification:"10th Pass",salary:"As per employer",type:"Private",category:"Other",icon:"🛵",description:"Sample logistics job entry. Actual vacancy is not verified."}
-];
-
-function renderJobs(list){
-const box=document.getElementById("jobList");
-box.innerHTML="";
-if(!list.length){
-box.innerHTML='<div style="grid-column:1/-1;background:white;color:#333;padding:25px;text-align:center;border-radius:12px">No jobs found. Try another search.</div>';
-return;
-}
-list.forEach(j=>{
-const card=document.createElement("article");
-card.className="job";
-card.innerHTML=`
-<span class="job-label ${j.type==="Government"?"gov":"private"}">${j.type}</span>
-<div class="job-top">
-<div class="job-icon">${j.icon}</div>
-<div><h3>${j.title}</h3><div class="company">${j.company}</div></div>
-</div>
-<div class="job-info">
-<div>📍 ${j.location}</div>
-<div>🎓 ${j.qualification}</div>
-<div>💰 ${j.salary}</div>
-</div>
-<div class="job-bottom">
-<span class="demo">DEMO LISTING - NOT VERIFIED</span>
-<button class="view" onclick="showJob(${j.id})">View Details →</button>
-</div>`;
-box.appendChild(card);
-});
-}
-
-function searchJobs(){
-const key=document.getElementById("keyword").value.toLowerCase().trim();
-const loc=document.getElementById("location").value.toLowerCase();
-const qual=document.getElementById("qualification").value.toLowerCase();
-const result=jobs.filter(j=>
-(j.title+" "+j.company+" "+j.location+" "+j.category+" "+j.type).toLowerCase().includes(key)&&
-(!loc||j.location.toLowerCase()===loc||j.location==="All India")&&
-(!qual||j.qualification.toLowerCase()===qual)
-);
-renderJobs(result);
-document.getElementById("latest").scrollIntoView({behavior:"smooth"});
-}
-
-function filterCategory(cat){
-document.getElementById("keyword").value="";
-document.getElementById("location").value="";
-document.getElementById("qualification").value="";
-renderJobs(jobs.filter(j=>j.category===cat||j.type===cat));
-document.getElementById("latest").scrollIntoView({behavior:"smooth"});
-}
-
-function resetJobs(){
-document.getElementById("keyword").value="";
-document.getElementById("location").value="";
-document.getElementById("qualification").value="";
-renderJobs(jobs);
-}
-
-function showJob(id){
-const j=jobs.find(x=>x.id===id);
-if(!j)return;
-document.getElementById("modalContent").innerHTML=`
-<h2>${j.icon} ${j.title}</h2>
-<p><b>Company:</b> ${j.company}</p>
-<p><b>Location:</b> ${j.location}</p>
-<p><b>Qualification:</b> ${j.qualification}</p>
-<p><b>Job Type:</b> ${j.type}</p>
-<p><b>Salary:</b> ${j.salary}</p>
-<h3 style="margin:15px 0 7px">Job Description</h3>
-<p>${j.description}</p>
-<p style="margin-top:15px;color:#9b5200"><b>Important:</b> This is demo information, not a confirmed vacancy. No official application link has been added.</p>
-`;
-document.getElementById("jobModal").style.display="flex";
-}
-
-function closeModal(){
-document.getElementById("jobModal").style.display="none";
-}
-
-document.getElementById("keyword").addEventListener("keydown",e=>{
-if(e.key==="Enter")searchJobs();
-});
-renderJobs(jobs);
-</script>
-</body>
-</html>
+<footer class="footer"><div class="wrap"><div class="brand">NAUKRI<span>SETU</span></div><p>Find opportunities. Build your future.</p><p class="small">Disclaimer: Job details are provided by employers or sources. Applicants should verify details before sharing personal information or paying any fee. NaukriSetu does not guarantee employment.</p><p class="small">© 2026 NaukriSetu</p></div></footer>
+<div id="authModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="authTitle">Login</h2><button class="close" onclick="closeAuth()">✕</button></div><p class="sub">NaukriSetu account</p><form id="authForm"><div class="field" id="nameField"><label>Your Name</label><input id="authName" autocomplete="name"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><button class="btn primary" style="width:100%;margin-top:15px" id="authSubmit">Login</button></form><p class="small" id="authSwitch">New user? <a href="#" onclick="openAuth('register');return false">Create account</a></p><div id="authMessage" class="notice hidden"></div></div></div>
+<div id="detailModal" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Job Details</h2><button class="close" onclick="closeDetail()">✕</button></div><div id="detailBody"></div></div></div>
+<div id="toast" class="notice hidden" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 5px 25px #0002"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,setDoc,query,where,orderBy,serverTimestamp,deleteDoc,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyB5NKnqcsTZpLhaO_9m5VYKxjYdkCEk-RU",authDomain:"naukrisetu-7bf04.firebaseapp.com",projectId:"naukrisetu-7bf04",storageBucket:"naukrisetu-7bf04.firebasestorage.app",messagingSenderId:"644568384795",appId:"1:644568384795:web:11c9e044015055a0f37fbe",measurementId:"G-VXSVM673Z8"};
+const ADMIN_UID="gMBjRtPZU9YhyIK2g8agDImKQq12";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let currentUser=null,isAdmin=false,jobs=[],activeCategory="",authMode="login";
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.goHome=()=>{hidePanels();window.scrollTo({top:0,behavior:"smooth"})};window.scrollJobs=()=>$("jobsSection").scrollIntoView({behavior:"smooth"});
+window.hidePanels=()=>{$("accountPanel").classList.add("hidden");$("adminPanel").classList.add("hidden")};
+window.openAuth=mode=>{authMode=mode;$("authTitle").textContent=mode==="login"?"Login":"Create Account";$("authSubmit").textContent=mode==="login"?"Login":"Register";$("nameField").classList.toggle("hidden",mode==="login");$("authSwitch").innerHTML=mode==="login"?'New user? <a href="#" onclick="openAuth(\\'register\\');return false">Create account</a>':'Already registered? <a href="#" onclick="openAuth(\\'login\\');return false">Login</a>';$("authMessage").classList.add("hidden");$("authModal").classList.remove("hidden")};
+window.closeAuth=()=>$("authModal").classList.add("hidden");
+window.logout=async()=>{await signOut(auth);hidePanels();toast("Logout ho gaya")};
+window.openAccount=async()=>{hidePanels();$("accountPanel").classList.remove("hidden");$("userInfo").textContent=(currentUser.displayName||"User")+" • "+currentUser.email;await showMyApps();$("accountPanel").scrollIntoView({behavior:"smooth"})};
+window.showMyApps=async()=>{if(!currentUser)return;const q=query(collection(db,"applications"),where("applicantUid","==",currentUser.uid));const snap=await getDocs(q);$("myApps").innerHTML=snap.empty?'<div class="empty">Abhi koi application nahi hai.</div>':snap.docs.map(d=>{let a=d.data();return `<div class="application"><b>${safe(a.jobTitle)}</b><div class="meta">${safe(a.company||"")} • ${safe(a.location||"")}</div><span class="status">Status: ${safe(a.status||"Submitted")}</span></div>`}).join("")};
+window.showAdmin=async()=>{if(!isAdmin){toast("Admin access nahi hai");return}hidePanels();$("adminPanel").classList.remove("hidden");await loadAdminJobs();$("adminPanel").scrollIntoView({behavior:"smooth"})};
+window.adminTab=async tab=>{$("adminJobs").classList.toggle("hidden",tab!=="jobs");$("adminApps").classList.toggle("hidden",tab!=="apps");$("tabJobs").classList.toggle("active",tab==="jobs");$("tabApps").classList.toggle("active",tab==="apps");if(tab==="apps")await loadAllApps()};
+window.filterCategory=cat=>{activeCategory=cat;renderJobs();scrollJobs()};
+window.searchJobs=()=>{activeCategory="";renderJobs($("searchInput").value.trim().toLowerCase());scrollJobs()};
+window.loadJobs=async()=>{try{const snap=await getDocs(query(collection(db,"jobs"),where("active","==",true)));jobs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderJobs()}catch(e){$("jobList").innerHTML='<div class="empty">Jobs load nahi ho pa rahi. Firestore Rules check karein.</div>';console.error(e)}};
+function renderJobs(search=""){let list=jobs.filter(j=>(!activeCategory||j.category===activeCategory)&&(!search||[j.title,j.company,j.location,j.category].join(" ").toLowerCase().includes(search)));$("jobCount").textContent=list.length+" jobs available";$("jobList").innerHTML=list.length?list.map(j=>`<article class="job"><span><span class="tag">${safe(j.category||"Other")}</span><span class="tag">${safe(j.employmentType||"Full Time")}</span></span><h3>${safe(j.title)}</h3><div class="company">${safe(j.company)}</div><div class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}</div><div class="salary">${safe(j.salary||"Salary as per company")}</div><div class="jobActions"><button class="outline" onclick="viewJob('${j.id}')">Details</button><button class="btn primary" onclick="applyJob('${j.id}')">Apply Now</button></div></article>`).join(""):'<div class="empty">Is filter mein abhi jobs nahi mili.</div>'}
+window.viewJob=id=>{let j=jobs.find(x=>x.id===id);if(!j)return;$("detailTitle").textContent=j.title;$("detailBody").innerHTML=`<p><b>${safe(j.company)}</b></p><p class="meta">📍 ${safe(j.location)}<br>🎓 ${safe(j.qualification||"Not specified")}<br>💼 ${safe(j.employmentType||"Full Time")}</p><p class="salary">${safe(j.salary||"Salary as per company")}</p><p>${safe(j.description||"")}</p><button class="btn primary" style="width:100%" onclick="applyJob('${j.id}')">Apply for this Job</button>`;$("detailModal").classList.remove("hidden")};
+window.closeDetail=()=>$("detailModal").classList.add("hidden");
+window.applyJob=async id=>{if(!currentUser){closeDetail();openAuth("login");toast("Apply karne ke liye pehle login karein");return}let j=jobs.find(x=>x.id===id);if(!j)return;try{const existing=await getDocs(query(collection(db,"applications"),where("applicantUid","==",currentUser.uid),where("jobId","==",id)));if(!existing.empty){toast("Aap is job ke liye pehle apply kar chuke hain");return}await addDoc(collection(db,"applications"),{jobId:id,jobTitle:j.title,company:j.company,location:j.location||"",applicantUid:currentUser.uid,applicantName:currentUser.displayName||"",applicantEmail:currentUser.email,createdAt:serverTimestamp(),status:"Submitted"});closeDetail();toast("Application submit ho gayi!");}catch(e){console.error(e);toast("Apply nahi hua: "+e.message)}};
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();$("authSubmit").disabled=true;try{let email=$("authEmail").value.trim(),password=$("authPassword").value;if(authMode==="register"){let name=$("authName").value.trim();if(!name)throw new 
