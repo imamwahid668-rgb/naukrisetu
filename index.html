@@ -59,6 +59,33 @@ footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}
  <form id="authForm"><input id="authEmail" type="email" placeholder="Email address" required><p><input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required></p><button id="authSubmit" type="submit">Login</button><button type="button" class="secondary" id="switchAuth">Create account</button></form><p class="muted" id="authHint">Login karke jobs ke liye apply karein.</p></div></div>
 <div class="modal" id="detailModal"><div class="modalbox"><div class="top"><h2 id="detailTitle">Job Details</h2><button class="secondary" onclick="closeModal('detailModal')">Close</button></div><div id="detailBody"></div></div></div>
 <div id="toast"></div>
+<script>
+/* Keep the login popup independent from Firebase module loading. */
+document.addEventListener("DOMContentLoaded", function () {
+  var loginButton = document.getElementById("loginBtn");
+  var authModal = document.getElementById("authModal");
+  if (loginButton && authModal) {
+    loginButton.addEventListener("click", function () {
+      authModal.classList.add("show");
+    });
+  }
+});
+window.addEventListener("error", function (event) {
+  var toast = document.getElementById("toast");
+  if (toast) {
+    toast.textContent = "Website error: " + (event.message || "Unknown error");
+    toast.style.display = "block";
+  }
+});
+window.addEventListener("unhandledrejection", function (event) {
+  var toast = document.getElementById("toast");
+  if (toast) {
+    var reason = event.reason;
+    toast.textContent = "Loading error: " + (reason && reason.message ? reason.message : "Firebase load nahi hua");
+    toast.style.display = "block";
+  }
+});
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
