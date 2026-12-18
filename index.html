@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="B9ngzbgdl7qTbprgNLmX8OjxjrPs6peVRVnR1OpZEsI" />
 <meta name="theme-color" content="#080923">
 <title>NaukriSetu - Find Your Dream Job in India</title>
 <meta name="description" content="Find latest Government Jobs, Private Jobs, Fresher Jobs, Warehouse Jobs and more across India on NaukriSetu.">
@@ -89,5 +90,4 @@ const list=document.getElementById('jobList'),count=document.getElementById('job
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
  const term=document.getElementById('searchInput').value.toLowerCase().trim(),loc=document.getElementById('locationFilter').value.toLowerCase(),qual=document.getElementById('qualificationFilter').value.toLowerCase();
- let arr=jobs.filter(j=>(!category||j.category===category)&&(!term||[j.title,j.company,j.location,j.description].join(' ').toLowerCase().includes(term))&&(!loc||(j.location||'').toLowerCase().includes(loc))&&(!qual||(j.qualification||'').toLowerCase().includes(qual)));
- if(!arr.length){list.in
+ let arr=jobs.filter(j=>(!category||j.category===category)&&(!term||[j.title,j.company,j.location,j.description].join(' ').toLowerCase().includes(term))&&(!loc||(j.location||'').toLowerCase().include
