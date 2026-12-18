@@ -5,8 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="B9ngzbgdl7qTbprgNLmX8OjxjrPs6peVRVnR1OpZEsI" />
 <meta name="theme-color" content="#080923">
-<title>NaukriSetu - Find Your Dream Job in India</title>
-<meta name="description" content="Find latest Government Jobs, Private Jobs, Fresher Jobs, Warehouse Jobs and more across India on NaukriSetu.">
+<title>NaukriSetu - Latest Government & Private Jobs in India</title>
+<meta name="description" content="Find the latest Government Jobs, Private Jobs, Fresher Jobs, Warehouse and Telecaller Jobs across India on NaukriSetu. Check job details, eligibility, salary and apply links.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://imamwahid668-rgb.github.io/naukrisetu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NaukriSetu">
+<meta property="og:title" content="NaukriSetu - Latest Government & Private Jobs in India">
+<meta property="og:description" content="Explore Government, Private and Fresher job opportunities across India. Check details and apply.">
+<meta property="og:url" content="https://imamwahid668-rgb.github.io/naukrisetu/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NaukriSetu - Latest Jobs in India">
+<meta name="twitter:description" content="Explore Government, Private and Fresher jobs across India.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "NaukriSetu",
+  "url": "https://imamwahid668-rgb.github.io/naukrisetu/",
+  "description": "Find Government, Private and Fresher job opportunities across India."
+}
+</script>
 <style>
 :root{--bg:#080923;--navy:#0b0c2d;--purple:#4510b9;--green:#20ef39;--lime:#b9ff38;--white:#fff;--ink:#11152b;--muted:#687087}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
@@ -82,12 +101,4 @@ document.getElementById('detailClose').onclick=()=>document.getElementById('deta
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,getDocs,addDoc,deleteDoc,doc,serverTimestamp,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyB5NKnqcsTZpLhaO_9m5VYKxjYdkCEk-RU",authDomain:"naukrisetu-7bf04.firebaseapp.com",projectId:"naukrisetu-7bf04",storageBucket:"naukrisetu-7bf04.firebasestorage.app",messagingSenderId:"644568384795",appId:"1:644568384795:web:11c9e044015055a0f37fbe",measurementId:"G-VXSVM673Z8"};
-const ADMIN_UID="gMBjRtPZU9YhyIK2g8agDImKQq12",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let jobs=[],category="";
-const list=document.getElementById('jobList'),count=document.getElementById('jobCount');
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){
- const term=document.getElementById('searchInput').value.toLowerCase().trim(),loc=document.getElementById('locationFilter').value.toLowerCase(),qual=document.getElementById('qualificationFilter').value.toLowerCase();
- let arr=jobs.filter(j=>(!category||j.category===category)&&(!term||[j.title,j.company,j.location,j.description].join(' ').toLowerCase().includes(term))&&(!loc||(j.location||'').toLowerCase().include
+import{getFirestore,collection,getDocs,addDoc,deleteDoc,doc,serverTimestamp,query,orderBy}from"https://www.gstatic.com/firebasejs/
